@@ -1,0 +1,179 @@
+1  oc login -u developer https://api.ocp4.example.com:6443
+    2  ls /home/student
+    3  oc new-project --name examen-288 --display-name="DO288" --description="Este es mi examen practico del DO288"
+    4  oc new-project examen-288 --display-name="DO288" --description="Este es mi examen practico del DO288"
+    5  oc project examen-288
+    6  podman login -u developer registry.ocp4.example.com:8443
+    7  podman search registry.ocp4.example.com:8443 | grep -i primera
+    8  podman search registry.ocp4.example.com:8443/ | grep -i primera
+    9  podman search -h 
+   10  podman search registry.ocp4.example.com:8443/
+   11  podman search registry.ocp4.example.com:8443/ --limit 10000
+   12  podman search registry.ocp4.example.com:8443/ --limit 10000 | more
+   13  oc new-app --name app1 --image=registry.ocp4.example.com:8443/library/primera-app -l ejercicio=2 -e CONTENIDO=AUAUAU 
+   14  oc new-app --name app1 registry.ocp4.example.com:8443/library/primera-app -l ejercicio=2 -e CONTENIDO=AUAUAU 
+   15  oc new-app -h 
+   16  oc new-app --name=app1 --image=registry.ocp4.example.com:8443/library/primera-app -l ejercicio=2 -e CONTENIDO=AUAUAU 
+   17  podman pull registry.ocp4.example.com:8443/library/primera-app
+   18  podman login -u developer registry.ocp4.example.com:8443
+   19  oc new-app --name=app1 --image=registry.ocp4.example.com:8443/library/primera-app -l ejercicio=2 -e CONTENIDO=AUAUAU 
+   20  podman pull registry.ocp4.example.com:8443/library/primera-app
+   21  podman login -u developer registry.ocp4.example.com:8443
+   22  podman pull registry.ocp4.example.com:8443/library/primera-app
+   23  oc importe-image myapp:1.0 registry.ocp4.example.com:8443/library/primera-app --confirm
+   24  oc import-image myapp:1.0 registry.ocp4.example.com:8443/library/primera-app --confirm
+   25  podman pull registry.ocp4.example.com:8443/library/primera-app
+   26  podman login -u developer registry.ocp4.example.com:8443
+   27  podman pull registry.ocp4.example.com:8443/library/primera-app
+   28  podman pull -h
+   29  podman pull registry.ocp4.example.com:8443/library/primera-app 
+   30  oc login -u developer https://api.ocp4.example.com:6443
+   31  oc new-app --name=app1 --image=registry.ocp4.example.com:8443/library/primera-app -l ejercicio=2 -e CONTENIDO=AUAUAU 
+   32  oc login -u developer https://api.ocp4.example.com:6443
+   33  podman inspect  registry.ocp4.example.com:8443/library/primera-app
+   34  podman search registry.ocp4.example.com:8443/library/primera-app | grep -i version
+   35  podman search registry.ocp4.example.com:8443/library/primera-app --list-tags
+   36  oc new-app --name=app1 --image=registry.ocp4.example.com:8443/library/primera-app:1.0 -l ejercicio=2 -e CONTENIDO=AUAUAU 
+   37  cp imagen.jp /home/student/Apps/this-is-openshift.jpg
+   38  cp /home/student/Apps/this-is-openshift.jpg imagen.jpg 
+   39  oc expose service app1 --hostname=primera.apps.ocp4.example.com
+   40  oc create secret generic secret-primera --from-file imagen.jpg 
+   41  oc set volume --add --name secret-vol --type secret --secret-name secret-primera --mount-path=/opt/app-root/src/public/
+   42  oc set volume --add --name secret-vol --type secret --secret-name=secret-primera --mount-path=/opt/app-root/src/public/
+   43  oc set volume --add --name secret-vol --type=secret --secret-name=secret-primera --mount-path=/opt/app-root/src/public/
+   44  oc set volume -h
+   45  oc set volume deployment/app1 --add --name secret-vol --type=secret --secret-name=secret-primera --mount-path=/opt/app-root/src/public/
+   46  oc get pod 
+   47  oc logs app1-76c87d5676-sm6qv
+   48  oc get route 
+   49  oc edit route 
+50  oc get route 
+   51  oc edit service app1
+   52  oc edit deployment app1
+   53  oc new-project sabiduria-popular 
+   54  oc project sabiduria-popular 
+   55  oc describe is -n openshift | grep mariadb
+   56  oc describe is mariadb -n openshift 
+   57  firefos $(oc whoami --show-console) &
+   58  firefox $(oc whoami --show-console) &
+   59  cp /home/student/Apps/refranes.sql refranes.sql
+   60  cat refranes.sql
+   61  oc create configmap --from-file refranes.sql
+   62  oc create configmap refranes --from-file refranes.sql
+   63  oc set volumen deployment mysql --add --name refranes --type configmap  --configmap-name refranes 
+   64  oc set volumen deployment/mysql --add --name refranes --type configmap  --configmap-name refranes 
+   65  oc set volumen deployment mysql --add --name=refranes --type=configmap  --configmap-name=refranes  --mount-path=/tmp/
+   66  oc set volumen deployment/mysql --add --name=refranes --type=configmap  --configmap-name=refranes  --mount-path=/tmp/
+   67  oc set volume deployment/mysql --add --name=refranes --type=configmap  --configmap-name=refranes  --mount-path=/tmp/
+   68  oc get pod 
+   69  oc logsmy sql-1-deploy
+   70  oc logs sql-1-deploy
+   71  oc logs mysql-1-deploy
+   72  oc logs mysql-1-wczfr
+   73  oc set volume dc/mysql --add --name=refranes --type=configmap  --configmap-name=refranes  --mount-path=/tmp/
+   74  oc srh mysql-1-wczfr -u ellisto -p quetodolosabe refranes 
+   75  oc rsh mysql-1-wczfr -u ellisto -p quetodolosabe refranes 
+   76  oc rsh mysql -u ellisto -p quetodolosabe refranes 
+   77  oc rsh -h 
+   78  oc rsh mysql-1-wczfr -u ellisto -p quetodolosabe refranes 
+   79  oc get pod 
+   80  oc logs mysql-2-deploy
+   81  oc describe pod mysql-2-deploy
+   82  oc get pod 
+   83  oc describe pod mysql-2-deploy
+   84  oc logs mysql-2-deploy
+   85  oc get pod 
+   86  oc logs mysql-2-deploy
+   87  oc describe pod mysql-2-deploy
+   88  oc status --suggest 
+   89  oc get pod 
+   90  oc logs mysql-2-deploy
+   91  oc describe pod mysql-2-deploy
+   92  oc rsh mysql-1-jcfdd mysql -u ellisto -p elquetodolosabe refranes
+   93  oc rsh mysql-1-jcfdd mysql h 12.0.0.0. -u ellisto -p elquetodolosabe refranes
+   94  oc rsh mysql-1-jcfdd mysql -h 127.0.0.0. -u ellisto -p elquetodolosabe refranes
+   95  oc rsh mysql-1-jcfdd mariadb -h 127.0.0.0. -u ellisto -p elquetodolosabe refranes
+   96  oc rsh mysql-1-jcfdd mariadb  -u ellisto -p elquetodolosabe refranes
+   97  oc rsh mysql-1-jcfdd mysql -u ellisto -p elquetodolosabe refranes
+   98  oc rsh mysql-1-jcfdd mysql -u ellisto -pelquetodolosabe refranes
+   99  oc rsh mysql-1-jcfdd mysql -u ellisto  refranes
+  100  oc rsh mysql-1-jcfdd mysql h 127.0.0.0.0 -u ellisto -pelquetodolosabe refranes
+  101  oc rsh mysql-1-jcfdd mysql h 127.0.0.0 -u ellisto -pelquetodolosabe refranes
+  102  oc exec  mysql-1-jcfdd mysql -- bash
+  103  oc exec  mysql-1-jcfdd mysql -- /bin/bash
+  104  oc exec -h
+  105  oc exec  -it mysql-1-jcfdd mysql -- /bin/bash
+  106  oc extract -h
+  107  oc extract mysql-secrect --to=-
+  108  oc extract mysql-secret --to=-
+  109  oc extract -h
+  110  oc extract secret/mysql-secret --to=-
+  111  oc extract secret/mysql-Secret --to=-
+  112  oc get secret
+  113  oc extract secret/mysql --to=-
+  114  oc exec  -it mysql-1-jcfdd mysql -- /bin/bash
+  115  #oc set volume dc/mysql --add --name=refranes --type=configmap  --configmap-name=refranes  --mount-path=/tmp/
+  116  ls 
+  117  ls -la
+  118  oc set volume dc/mysql --add --name=refranes --type=configmap  --configmap-name=refranes  --mount-path=/var/run
+  119  oc set volume dc/mysql --add --name=refranes --type=configmap  --configmap-name=refranes  --mount-path=/var/run --overwrite
+  120  oc get pod 
+  121  oc exec  -it mysql-1-jcfdd mysql -- /bin/bash
+  122  oc exec  -it mysql-3-sn4q8 -- /bin/bash
+  123  oc new-app --name=frontal nodejs:18-ubi8~https://git.ocp4.example.com/developer/frontal-refranes -e MYSQL_DATABASE_USER=ellisto -e MYSQL_DATABASE_PASSWORD=quetodolosabe -e MYSQL_DATABASE_NAME=refranes -e MYSQL_SERVICE_HOST=mysql
+  124  oc get pod 
+  125  oc expose svc frontal --hostname=frontal.apps.ocp4.example.com
+  126  oc get pod 
+  127  oc logs frontal-1-build
+  128  oc status --suggest 
+  129  oc new-app --name=frontal nodejs:18-ubi8~https://git.ocp4.example.com/developer/frontal-refranes.git -e MYSQL_DATABASE_USER=ellisto -e MYSQL_DATABASE_PASSWORD=quetodolosabe -e MYSQL_DATABASE_NAME=refranes -e MYSQL_SERVICE_HOST=mysql
+  130  oc delete dc/frontal
+  131  oc get pod 
+  132  oc delete deployment/frontal
+  133  oc new-app --name=frontal nodejs:18-ubi8~https://git.ocp4.example.com/developer/frontal-refranes.git -e MYSQL_DATABASE_USER=ellisto -e MYSQL_DATABASE_PASSWORD=quetodolosabe -e MYSQL_DATABASE_NAME=refranes -e MYSQL_SERVICE_HOST=mysql
+  134  oc get pod 
+  135  oc logs frontal-1-build
+  136  oc describe pod frontal-1-build
+  137  oc delete deployment/frontal
+  138  oc delete bc/
+  139  oc delete bc/frontal
+  140   
+  141  oc new-app --name=frontal  -n openshift nodejs:18-ubi8~https://git.ocp4.example.com/developer/frontal-refranes.git 
+  142  oc get pod 
+  143  oc new-app --name=frontal nodejs:18-ubi8~https://git.ocp4.example.com/developer/frontal-refranes.git -e MYSQL_DATABASE_USER=ellisto -e MYSQL_DATABASE_PASSWORD=quetodolosabe -e MYSQL_DATABASE_NAME=refranes -e MYSQL_SERVICE_HOST=mysql
+  144  oc get pod 
+  145  oc logs frontal-1-build
+  146   git clone https://git.ocp4.example.com/developer/frontal-re
+  147  cd frontal-refranes
+  148  ls 
+  149  git pull ttps://git.ocp4.example.com/developer/frontal-refranes.git 
+  150  git pull https://git.ocp4.example.com/developer/frontal-refranes.git 
+  151  cd
+  152  git pull https://git.ocp4.example.com/developer/frontal-refranes.git 
+  153  oc get pod 
+  154  oc logs frontal-1-build
+  155  oc delete bc/frontal
+  156  oc delete deployment/frontal
+  157  oc new-app --name=frontal nodejs:18-ubi8~https://git.ocp4.example.com/developer/frontal-refranes.git -e MYSQL_DATABASE_USER=ellisto -e MYSQL_DATABASE_PASSWORD=quetodolosabe -e MYSQL_DATABASE_NAME=refranes -e MYSQL_SERVICE_HOST=mysql
+  158  oc get pod 
+  159  oc logs -f frontal-1-build
+  160  curl -s http://frontal.apps.ocp4.example.com/refran | jq .
+  161  curl -s http://frontal.apps.ocp4.example.com/healthz
+  162  curl -s http://frontal.apps.ocp4.example.com/ready
+  163  curl -s http://frontal.apps.ocp4.example.com/refran | jq .
+  164  oc get pod -a
+  165  oc login -u developer https://api.ocp4.example.com:64433
+  166  oc login -u developer https://api.ocp4.example.com:6443
+  167  oc project examen-288
+  168  oc get pod 
+  169  oc sabiduria-popular 
+  170  oc project sabiduria-popular 
+  171  oc get pod 
+  172  oc log frontal-76f798c477-mqzhn
+  173  oc logs frontal-76f798c477-mqzhn
+  174  oc get history
+  175  oc history
+  176  history
+  177  &
+  178  history
+
