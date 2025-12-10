@@ -13,6 +13,7 @@
    13  oc new-app --name app1 --image=registry.ocp4.example.com:8443/library/primera-app -l ejercicio=2 -e CONTENIDO=AUAUAU 
    14  oc new-app --name app1 registry.ocp4.example.com:8443/library/primera-app -l ejercicio=2 -e CONTENIDO=AUAUAU 
    15  oc new-app -h 
+Si se olvida poner la label se pude usar el oc label con el deployment, is, servicio, luego hay que sacar a fichero el deploymen para poner las label al contenedor y replicaset. 
 Ojo no funciona porque le falta la tag de la imagen
    16  oc new-app --name=app1 --image=registry.ocp4.example.com:8443/library/primera-app -l ejercicio=2 -e CONTENIDO=AUAUAU 
    17  podman pull registry.ocp4.example.com:8443/library/primera-app
@@ -49,7 +50,7 @@ Se busca la tag y ya te deja deplegar la aplicación.
    47  oc logs app1-76c87d5676-sm6qv
    48  oc get route 
    49  oc edit route 
-50  oc get route 
+   50  oc get route 
    51  oc edit service app1
    52  oc edit deployment app1
    53  oc new-project sabiduria-popular 
@@ -58,6 +59,10 @@ Se busca la tag y ya te deja deplegar la aplicación.
    56  oc describe is mariadb -n openshift 
    57  firefos $(oc whoami --show-console) &
    58  firefox $(oc whoami --show-console) &
+Comando para template del mariadb 
+oc new-app --list para listar template y imagestreams para buscar la plantilla que corresponde 
+oc proces --parameters mariadb-persistent -n openshift para ver los parametros.
+oc new-app --template mariadb-persistent -p DATABASE_SERVICE_NAME=mysql -p MYSQL_USER=ellisto -p MYSQL_PASSWORD=quetodolosabe -p MYSQL_DATABASE=refranes -p VOLUME_CAPACITY=500Mi
    59  cp /home/student/Apps/refranes.sql refranes.sql
    60  cat refranes.sql
    61  oc create configmap --from-file refranes.sql
@@ -114,6 +119,18 @@ Se busca la tag y ya te deja deplegar la aplicación.
   112  oc get secret
   113  oc extract secret/mysql --to=-
   114  oc exec  -it mysql-1-jcfdd mysql -- /bin/bash
+oc por-forward <nombre pod> <puertolocal:puertopod> 
+oc por-forward mysql-1-jcfdd 3306:3306
+En el otro terminal
+mysql -u ellisto -pquetodolosabe -h 127.0.0.1 refranes </home/student/Apps.sql
+
+oc rsh mysql-1-jcfdd mysql -u ellisto -pquetodolosabe refranes </home/student/Apps.sql alimenta la base de dattas 
+oc rsh mysql-1-jcfdd mysql -u ellisto -pquetodolosabe refranes -e 'show tables;'  para ver si hay tablas
+oc rsh mysql-1-jcfdd crea una remote shell
+ls /var/lib/mysql/data 
+ls /var/lib/mysql/data/refranes para ver si hay tablas.
+exit 
+
   115  #oc set volume dc/mysql --add --name=refranes --type=configmap  --configmap-name=refranes  --mount-path=/tmp/
   116  ls 
   117  ls -la
@@ -157,9 +174,17 @@ Se busca la tag y ya te deja deplegar la aplicación.
   155  oc delete bc/frontal
   156  oc delete deployment/frontal
   157  oc new-app --name=frontal nodejs:18-ubi8~https://git.ocp4.example.com/developer/frontal-refranes.git -e MYSQL_DATABASE_USER=ellisto -e MYSQL_DATABASE_PASSWORD=quetodolosabe -e MYSQL_DATABASE_NAME=refranes -e MYSQL_SERVICE_HOST=mysql
+Mejor que poner el secret que crea la plantilla de la base de datos que las variables 
+oc new-app --name=frontal nodejs:18-ubi8~https://git.ocp4.example.com/developer/frontal-refranes.git
+oc set env deployment/frontal --from secret/mysql --prefix=MYSQL_ --dry-run=client -o yaml | more   para ver que genera.
+oc set env deployment/frontal --from secret/mysql --prefix=MYSQL_
+
   158  oc get pod 
   159  oc logs -f frontal-1-build
   160  curl -s http://frontal.apps.ocp4.example.com/refran | jq .
+oc set probe deployment/frontal --readiness --get-url=http://:8080/ready
+oc set probe deployment/frontal --liveiness --get-url=http://:8080/healthz 
+
   161  curl -s http://frontal.apps.ocp4.example.com/healthz
   162  curl -s http://frontal.apps.ocp4.example.com/ready
   163  curl -s http://frontal.apps.ocp4.example.com/refran | jq .
