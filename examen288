@@ -5,7 +5,7 @@
     5  oc project examen-288
     6  podman login -u developer registry.ocp4.example.com:8443
     7  podman search registry.ocp4.example.com:8443 | grep -i primera
-    8  podman search registry.ocp4.example.com:8443/ | grep -i primera
+    8  podman search registry.ocp4.example.com:8443/ | grep -i primera    le falta --limit para que busque por eso no lo encontro
     9  podman search -h 
    10  podman search registry.ocp4.example.com:8443/
    11  podman search registry.ocp4.example.com:8443/ --limit 10000
@@ -13,6 +13,7 @@
    13  oc new-app --name app1 --image=registry.ocp4.example.com:8443/library/primera-app -l ejercicio=2 -e CONTENIDO=AUAUAU 
    14  oc new-app --name app1 registry.ocp4.example.com:8443/library/primera-app -l ejercicio=2 -e CONTENIDO=AUAUAU 
    15  oc new-app -h 
+Ojo no funciona porque le falta la tag de la imagen
    16  oc new-app --name=app1 --image=registry.ocp4.example.com:8443/library/primera-app -l ejercicio=2 -e CONTENIDO=AUAUAU 
    17  podman pull registry.ocp4.example.com:8443/library/primera-app
    18  podman login -u developer registry.ocp4.example.com:8443
@@ -32,6 +33,7 @@
    32  oc login -u developer https://api.ocp4.example.com:6443
    33  podman inspect  registry.ocp4.example.com:8443/library/primera-app
    34  podman search registry.ocp4.example.com:8443/library/primera-app | grep -i version
+Se busca la tag y ya te deja deplegar la aplicación.  
    35  podman search registry.ocp4.example.com:8443/library/primera-app --list-tags
    36  oc new-app --name=app1 --image=registry.ocp4.example.com:8443/library/primera-app:1.0 -l ejercicio=2 -e CONTENIDO=AUAUAU 
    37  cp imagen.jp /home/student/Apps/this-is-openshift.jpg
